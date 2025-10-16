@@ -44,6 +44,48 @@ namespace homework {
   // TO DO: implement attack() and clone() and setAbility()
   // Same as the Knight class
 
+class Knight : public Entity {
+public:
+ Knight(const std::string& name)
+        : Entity(name) {}
+
+
+        void setWeapon(const std::string& newWeapon) {
+        weapon = newWeapon;}
+ void attack() const override {
+        std::cout << name << " swings a " << weapon << "\n";
+    }
+ std::unique_ptr<Entity> clone() const override {
+        return std::make_unique<Knight>(*this);}
+     
+private:
+    std::string weapon;
+
+};
+//task 2.2
+class Sorcerer : public Entity {
+public:
+ Sorcerer(const std::string& name)
+        : Entity(name) {}
+
+ void setAbility(const std::string& newAbility) {
+        Ability = newAbility;
+    }
+    
+ void attack() const override {
+        std::cout << name << " hands you a " << Ability << "\n";
+    }
+ std::unique_ptr<Entity> clone() const override {
+        return std::make_unique<Sorcerer>(*this);}
+    
+private:
+    std::string Ability;
+};
+
+
+
+
+
   // as 2.3 (This is a stretch goal, hand it in, and if it does not work, you can still pass the assignment)
   // Duel class template
   // TO DO: create a struct/class called Duel that is templated by two types (T1 and T2)
@@ -54,5 +96,25 @@ namespace homework {
   // - print to std::cout "<name> wins the duel!\n"
   // - return a std::unique_ptr<Entity> to the winner (use clone() to copy the object)
 
+template <typename T1, typename T2>
+class Duel {
+public:
+    Duel(T1* first, T2* second)
+        : first_(first), second_(second) {}
+std::unique_ptr<Entity> fight() {
+        first_->attack();
+        second_->attack();
+        auto random_number = dist(gen);
+ Entity* winner = (random_number < 0.5) ? static_cast<Entity*>(first_) 
+                                               : static_cast<Entity*>(second_);
+
+        std::cout << winner->getName() << " wins the duel!\n";
+ return winner->clone();
+    }
+
+private:
+    T1* first_;
+    T2* second_;
+};
 } // namespace homework
 

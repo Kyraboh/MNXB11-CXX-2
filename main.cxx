@@ -4,6 +4,8 @@
  * */
 
 #include "as1.hpp"
+#include "as2.hpp"
+
 #include <iostream>
 
 using namespace homework;
@@ -24,5 +26,21 @@ UniqueData o{42};
   o.set(99);
   std::cout << (o.get()==99) << std::endl;
 
+
+  //testing 2.1 
+Knight n1("Pinoccio");
+    n1.setWeapon("dagger.");
+    n1.attack();
+
+Sorcerer s1("Prof Snape");
+    s1.setAbility("magicpotion.");
+    s1.attack();
+
+//tried testing taks 2.3
+
+Duel<Knight, Sorcerer> duel(&n1, &s1);
+
+auto winner = duel.fight();
+//std::cout << "A copy of " << winner->getName() << " was returned!\n";
 }
 

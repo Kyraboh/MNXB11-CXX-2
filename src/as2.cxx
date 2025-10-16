@@ -4,8 +4,5 @@ namespace homework {
 
 
 
-
-
-
 } // namespace homework
 
