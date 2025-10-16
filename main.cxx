@@ -9,6 +9,20 @@
 using namespace homework;
 
 int main() { 
-  
+  int a= 2;
+  int b= 3;
+  int c= 4;
+
+swap_ptr(&a, &b, &c);
+std::cout << a << std::endl;
+std::cout<< b<< std::endl;
+std::cout << c << std::endl;
+
+//testing 1.2
+UniqueData o{42};
+  std::cout<< (o.get()==42) << std::endl;
+  o.set(99);
+  std::cout << (o.get()==99) << std::endl;
+
 }
 
